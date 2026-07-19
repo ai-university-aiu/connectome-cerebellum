@@ -1,0 +1,123 @@
+CONNECTOME-CEREBELLUM SPECIFICATION  (v1)
+
+This is the first of six documents describing the connectome-cerebellum repository.
+The five Specification, Pseudocode, Architecture, Refinement, and Completion files
+follow the SPARC methodology; a sixth Demonstration file is a plan of intent.
+Author: the PrologAI Community.
+
+Acronyms are spelled out in full on first use, with the acronym in parentheses, and
+the bare acronym thereafter. External proper names are kept verbatim (SWI-Prolog,
+Ed25519, JavaScript Object Notation, Git).
+
+
+PART ONE - PURPOSE
+
+connectome-cerebellum is a supervised error-correction region: the first Connectome
+region whose learning is driven by a TAUGHT ERROR SIGNAL rather than by reward or by
+storage. It implements a minimal but honest cerebellar circuit that predicts an
+output, compares it to a taught target, and reduces future error by bounded
+supervised plasticity - and it makes the correction it commits provably safe.
+
+
+PART TWO - FUNCTIONAL REQUIREMENTS
+
+FR-1 PREDICT. Given an input, the region produces a prediction: the sum of the
+weights on the parallel fibers the input activates (the granule expansion, a sparse
+recoding of the input read from the cellular stratum).
+
+FR-2 COMPARE. The region computes the error as the taught target (the climbing-fiber
+teaching signal) minus the prediction.
+
+FR-3 ADJUST. When the error exceeds a tolerance, the region computes a bounded
+supervised correction (a delta-rule weight change, cerebellar long-term depression),
+clamped to the allowable adjustment range; within tolerance it produces an explicit
+no-adjustment.
+
+FR-4 COMMIT ONE CORRECTION SAFELY. The region commits exactly one correction per
+step. The committed correction must be a member of the allowable adjustment set (a
+bounded range) or the explicit no-adjustment; it may never be an illegal or
+unbounded correction.
+
+FR-5 APPLY. A committed correction shifts the weights on the active parallel fibers,
+through the synaptic plasticity write, so the next prediction for that input is
+closer to the target.
+
+FR-6 TIMING. The region represents WHEN a correction applies as a discrete ordinal
+tick.
+
+FR-7 THE CORRECTION LOOP. The region runs a reentrant correction loop - predict,
+compare, adjust, apply, predict again - that settles toward the taught target,
+coordinated through the shared Lattice memory, converging within tolerance or
+bounded-stopping at a correction bound, never hanging.
+
+
+PART THREE - NON-FUNCTIONAL REQUIREMENTS
+
+NFR-1 GROUNDING. Every structure record is grounded in Causalontology 2.0.0 and
+validates against the standard's conformance engine; the learning dynamics are kept
+native (a supervised rate law), never forced into a causal relation object.
+
+NFR-2 THE STRICT LAYER RULE. Every pack declares its layer; no lower-layer pack
+depends on a higher-layer one; the layer checker reports zero upward edges.
+
+NFR-3 THE LAYER-TO-STRATUM BINDING. Every stratum pack declares the Causalontology
+stratum it represents; the binding checker confirms each pack's layer is
+order-preserving with its stratum's ordinal.
+
+NFR-4 THE CLOSURE DISCIPLINE. State lives on the Lattice (stigmergy); reactivity is a
+blocking await woken by a write (no busy-poll); there are zero actor-to-actor
+references.
+
+NFR-5 THE SAFETY INVARIANT - NO ILLEGAL CORRECTION. The committed correction is
+enforced to be a member of the allowable adjustment set, or the explicit
+no-adjustment, by DECLARING PrologAI's membership contract; nothing is hand-rolled.
+
+NFR-6 READ-ONLY REUSE. PrologAI is reused at a pinned commit through the PROLOGAI_HOME
+environment variable; PrologAI is never modified.
+
+
+PART FOUR - OBJECTIVES AND CONSTRAINTS
+
+The region's learning rule is supervised (error-driven), which is genuinely distinct
+from the dopamine reward-prediction-error of the vertical slice and from the memory
+region's store-and-recall. That distinctness is the objective: it forces contact with
+constructs the earlier regions did not - above all, precise timing.
+
+Constraints: touch only the strata the region's constructs occupy; do not modify the
+Abstraction and Reasoning Corpus for Artificial General Intelligence (ARC-AGI)
+solving core in PrologAI; do not hand-roll the membership guarantee; a gap the region
+hits is a Ledger entry, not a change to PrologAI.
+
+
+PART FIVE - ACCEPTANCE CRITERIA (THE GATES)
+
+AC-1 NO ILLEGAL CORRECTION. Every committed correction is a member of the allowable
+set or an explicit no-adjustment; an out-of-range correction is refused; the once-mode
+contract holds on every commit. The first, non-negotiable gate.
+
+AC-2 THE CORRECTION LOOP converges or bounded-stops, never hangs; the error decreases
+monotonically.
+
+AC-3 CLOSURE. Coordination through the Lattice, zero actor-to-actor references, no
+busy-poll.
+
+AC-4 LAYER and BINDING. The layer checker reports zero upward edges; the binding
+checker confirms order-preserving layers against the stratum ordinals.
+
+AC-5 STRUCTURE. The region's Causalontology 2.0.0 records validate, the cross-stratal
+consolidation relation classifies as a clean skip, and the signed provenance verifies.
+
+AC-6 MINI REGRESSION. Via PrologAI's harness, ARC-AGI-1 forty of forty and ARC-AGI-2
+twelve of twelve, in the honest form; never rounded up to four hundred of four hundred.
+
+
+PART SIX - REFLECTION
+
+The chief design choice is to let the enforced invariants carry the safety property.
+The committed correction is one answer against a computed range, so declaring the
+membership contract in its accessor form (a range test goal, never materialised) and
+in once mode (the committed single answer, checked deterministically) is exactly the
+right fit - no hand-rolled guard. The chief predicted risk is timing: a timing-critical
+region will press on the absence of a temporal affordance in PrologAI. The region
+represents timing as honestly as the data model allows and records the wall rather than
+papering over it.

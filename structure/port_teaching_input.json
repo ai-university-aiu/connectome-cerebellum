@@ -1,0 +1,11 @@
+{
+  "accepts": [
+    "occurrent:b1e3ee42a4b708dcff0f97e2d381f2b56061046b838d8750f0672eafe61c04e7",
+    "occurrent:8aab7614e3a594b258e78d3776f58d51debb0749946018656b44026930d8a314"
+  ],
+  "bearer":"continuant:988754773065bde774b131693cedb019a0ad9f5549bc50a4b8c5ed3f780cee44",
+  "direction":"in",
+  "id":"port:929bddf20dbd3fedc1698cfae48b13664e0baf343297f3862004d3dd2948a28b",
+  "label":"teaching_input",
+  "type":"port"
+}

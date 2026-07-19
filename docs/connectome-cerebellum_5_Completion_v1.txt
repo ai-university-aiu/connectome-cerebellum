@@ -1,0 +1,62 @@
+CONNECTOME-CEREBELLUM COMPLETION  (v1)
+
+Delivered status: what passed, the final gate results in honest form, the pinned
+PrologAI commit, and the region's honest limits. Author: the PrologAI Community.
+
+
+PART ONE - DELIVERED
+
+The supervised error-correction region is delivered and green. Six packs (two
+reused-verbatim substrate packs and four stratum packs) implement predict, compare,
+adjust, and timing as internal sub-modules of the region stratum, on a supporting
+long-term-depression cascade (macromolecular), granule expansion (cellular), and
+plasticity write (synaptic). The committed correction is guarded by PrologAI's
+membership contract, declared in its accessor form (a bounded-range test goal) and
+once mode - the safety property, no illegal correction, is a one-line declaration, not
+a hand-rolled guard.
+
+
+PART TWO - THE GATE RESULTS (HONEST FORM)
+
+  NO ILLEGAL CORRECTION : PASS  (25 attempts, 6 out-of-range refusals, 0 escapes)
+  correction loop       : PASS  (reachable target converges at 6 corrections; far target bounded-stops at 8; error monotonic; never hangs)
+  closure / no-coupling : PASS  (reenters through the Lattice; 0 actor-to-actor refs; no busy-poll; proven non-vacuous)
+  strict layer rule     : PASS  (6 declared packs; 0 upward edges)
+  layer-to-stratum bind : PASS  (4 bound packs order-preserving: ordinals 4/6/7/9 -> layers 1/2/3/4; 0 violations)
+  structure validation  : PASS  (30 records valid; cross-stratal skip clean; Ed25519 signature verifies)
+  per-pack test suites   : PASS  (every pack green)
+  mini regression       : ARC-AGI-1 40/40 and ARC-AGI-2 12/12
+
+The mini regression is a ten percent spot-check, run through PrologAI's own harness.
+The honest figures are forty of forty and twelve of twelve; they are NEVER to be
+rounded to four hundred of four hundred or one hundred twenty of one hundred twenty.
+The full four-hundred-task regression is deferred to the conclusion of the program.
+
+
+PART THREE - THE PINNED PROLOGAI COMMIT
+
+The region was built, minted, validated, and gated against PrologAI main at commit
+35678d53d818d97f93cb89cd8a581ead8d587f9a - the Wave 8 Part One once-mode tip -
+resolved read-only through PROLOGAI_HOME. PrologAI, the memory region, the arbiter, the
+vertical slice, the three frozen arms, the frozen spike, Mentova, and causalontology
+were all unmodified.
+
+
+PART FOUR - HONEST LIMITS
+
+The region's honest limits are its open Ledger findings:
+
+  CEREBELLUM-1 (severity high): PrologAI's Causalontology temporal model has no
+  ordinal or tick unit (the temporal unit enumeration is wall-clock only), and no way
+  to ENACT timing. The cerebellum's tick-based timing is forced to "seconds" in a
+  structure record (a distortion) while the runtime keeps the ordinal tick; the loop's
+  settling is iteration-ordinal, not wall-clock timed. This is the region's headline
+  finding, a sharper second sighting of the memory region's HIPPO-2, and the reason a
+  timing-critical region was chosen. Open, recorded, not fixed here.
+
+  CEREBELLUM-2 (severity low): the cross-stratal consolidation relation skips the
+  cellular and synaptic strata with no modelled intervening mechanism (a clean skip),
+  the same unmanaged seam the slice and the earlier regions recorded. Open.
+
+These stay open and honestly recorded; they are the product of the program, not
+defects to hide.

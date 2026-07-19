@@ -1,0 +1,9 @@
+{
+  "carries": ["occurrent:99bf54a6ec97255f65c6f517f4433bd031dc459c88161ca80366d75ed936f8a9" ],
+  "from":"port:929bddf20dbd3fedc1698cfae48b13664e0baf343297f3862004d3dd2948a28b",
+  "id":"conduit:281557ea42d84f585a20d845848aa27b8842198da78b9036daebe71abdd6ab18",
+  "label":"correction_pathway",
+  "to":"port:3e899a658d5a109acfa6f3a120d06f21e40ebf19fbd02be99ef9e97544921742",
+  "transform":"causal_relation_object:551b2efb3a69f73948e9208e4a1bdb04cd3e55fc50585a612bc5a76111ecd6cd",
+  "type":"conduit"
+}

@@ -1,0 +1,80 @@
+CONNECTOME-CEREBELLUM ARCHITECTURE  (v1)
+
+The structure of the region: its packs, the strata they map to, the layer
+assignments, the substrate, the Lattice coordination, the interfaces, and where it
+reuses PrologAI read-only. Author: the PrologAI Community.
+
+
+PART ONE - THE STRATUM-PRIMARY DECOMPOSITION
+
+The region is carved one pack per Causalontology stratum on the outside, and one
+construct per module on the inside (the Wave 3 verdict). It occupies four strata plus
+a layer-zero substrate:
+
+  layer 0  neural_lattice        substrate (no stratum)      stigmergy plus await/notify
+  layer 0  causal_grounding      substrate (no stratum)      the Causalontology minting vocabulary
+  layer 1  macromolecular_stratum  stratum macromolecular (ordinal 4)   long-term-depression cascade
+  layer 2  cellular_stratum        stratum cellular (ordinal 6)         granule/Purkinje/deep-nuclei neurons, granule expansion
+  layer 3  synaptic_stratum        stratum synaptic (ordinal 7)         parallel-fiber/climbing-fiber plasticity write
+  layer 4  region_stratum          stratum region (ordinal 9)           predict, compare, adjust, timing, committed correction
+
+The region occupies the cellular stratum (ordinal 6), which the memory region
+deliberately left empty. Each stratum pack declares both its layer and its stratum;
+the layers are order-preserving with the ordinals (4 < 6 < 7 < 9 map to layers
+1 < 2 < 3 < 4), which the binding checker confirms.
+
+
+PART TWO - THE PACK GRAPH (STATIC IMPORTS, ALL DOWNWARD)
+
+  region_stratum (4)
+    |-- cellular_stratum (2)        granule expansion for the prediction
+    |-- synaptic_stratum (3)        the plasticity write for the correction
+    |-- macromolecular_stratum (1)  the durable-depression occurrent for the cross-stratal consolidation
+    |-- causal_grounding (0)        minting the region's structure records
+    |-- neural_lattice (0)          the correction loop's coordination
+    |-- (external, read-only) PrologAI causal_core, membership_contract, lattice, actors
+
+  macromolecular_stratum (1) --> causal_grounding (0)
+  cellular_stratum (2)       --> causal_grounding (0)
+  synaptic_stratum (3)       --> causal_grounding (0)
+
+Every intra-region import is to a strictly lower layer; there is no upward edge, so
+the strict layer rule passes.
+
+
+PART THREE - THE SUBSTRATE AND THE LATTICE INTERFACE
+
+neural_lattice is reused verbatim from the memory region (itself from the vertical
+slice): it opens a single coordination nexus, posts and awaits numbered phase cues,
+and records the glass-box hop trace. The correction loop's only shared state is the
+loop's snapshot, carried on the Lattice as a phase-1 (settle) cue and returned as a
+phase-2 (result) cue - state lives in the environment, not in an actor's stack.
+
+
+PART FOUR - THE RUNTIME (ONE ACTOR, REENTRANT THROUGH THE LATTICE)
+
+The only runtime actor is the correction tick (region_stratum_correct_tick), spawned
+as a PrologAI cyclic_actor. It awaits a settle cue, does one predict/compare/adjust/
+apply step, and re-posts either the next settle cue (reentry) or the result cue. The
+lower stratum packs are pure - they have no tick; the region invokes them downward as
+sub-modules during a step (granule expansion, the synaptic write, the macromolecular
+durable occurrent), which is permitted structural reuse, not runtime coupling.
+
+
+PART FIVE - THE INTERFACES BETWEEN PACKS
+
+The region reads the granule expansion from the cellular stratum to predict; it
+applies a committed correction through the synaptic write; it names the macromolecular
+durable-depression occurrent in its cross-stratal consolidation causal relation
+object. The committed correction is guarded by PrologAI's membership_contract, declared
+in its accessor form (a bounded-range test goal) and once mode.
+
+
+PART SIX - READ-ONLY REUSE OF PROLOGAI
+
+PrologAI is reused at a pinned commit through the PROLOGAI_HOME environment variable,
+exactly as the arbiter and memory region did. The gate scripts resolve PROLOGAI_HOME,
+guard that PrologAI (and specifically the membership_contract construct) is reachable,
+and stop with a clear message otherwise. The region minted, validated, and gated
+against PrologAI main at commit 35678d53d818d97f93cb89cd8a581ead8d587f9a (the Wave 8
+Part One once-mode tip). PrologAI is never modified.

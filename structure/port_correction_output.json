@@ -1,0 +1,8 @@
+{
+  "accepts": ["occurrent:99bf54a6ec97255f65c6f517f4433bd031dc459c88161ca80366d75ed936f8a9" ],
+  "bearer":"continuant:988754773065bde774b131693cedb019a0ad9f5549bc50a4b8c5ed3f780cee44",
+  "direction":"out",
+  "id":"port:3e899a658d5a109acfa6f3a120d06f21e40ebf19fbd02be99ef9e97544921742",
+  "label":"correction_output",
+  "type":"port"
+}

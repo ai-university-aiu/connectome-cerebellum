@@ -1,0 +1,66 @@
+CONNECTOME-CEREBELLUM DEMONSTRATION  (v1)
+
+A plan of intent for demonstrating the region: what to run, what it shows, and what a
+viewer should conclude. This is a plan, not a finished demonstration, and it changes no
+code. Author: the PrologAI Community.
+
+
+PART ONE - WHAT IS BEING DEMONSTRATED
+
+connectome-cerebellum is a supervised error-correction region: it learns from a taught
+error signal, not from reward or storage. The demonstration exists to make three claims
+visible and checkable by a viewer who does not take them on trust: that the region
+LEARNS by correcting a taught error; that it can NEVER commit an illegal correction;
+and that its defining function, precise TIMING, presses on a real limit of the platform
+that the program honestly records rather than papering over.
+
+
+PART TWO - WHAT TO RUN
+
+TRACK ONE - THE CORRECTION LOOP. Run bin/run_cerebellum.sh with PROLOGAI_HOME pointing
+at a PrologAI checkout at or after the once-mode commit. It presents two inputs with
+taught targets and runs the reentrant correction loop.
+  What it shows: for a reachable target, the taught error falls monotonically
+  ([6.0, 3.0, 1.5, 0.75, 0.375, 0.1875, 0.09375]) and the loop converges within
+  tolerance in six corrections; for a far target, the per-step bound holds each
+  correction inside the allowable range, so the error still falls monotonically but the
+  loop bounded-stops at its correction bound - a legal "not fully corrected", not a
+  hang. Each pass is narrated glass-box: the prediction, the taught error, the committed
+  correction, and the tick.
+
+TRACK TWO - NO ILLEGAL CORRECTION. Run bin/check_membership.sh (the adversarial
+battery) and read the adversarial line in the runner.
+  What it shows: across twenty-five attempts to commit a correction outside the
+  allowable range, none escapes; six are refused by the once-mode membership contract
+  by its readable violation. The guarantee is obtained by a single declaration, not a
+  hand-rolled guard.
+
+TRACK THREE - THE GATES. Run each bin/*.sh checker and PrologAI's mini regression.
+  What it shows: the structure records validate against Causalontology 2.0.0, the
+  layers and their stratum binding pass, the correction loop reenters only through the
+  Lattice, and PrologAI's benchmark spot-check is unmoved at forty of forty and twelve
+  of twelve.
+
+TRACK FOUR - THE TIMING FINDING. Read LEDGER.md, entry CEREBELLUM-1, and the temporal
+field of structure/cro_correction.json.
+  What it shows: the record's temporal unit is "seconds", not the ordinal "ticks" the
+  cerebellum's timing wants, because the Causalontology temporal model has no tick unit
+  - the finding, surfaced in the data itself.
+
+
+PART THREE - WHAT A VIEWER SHOULD CONCLUDE
+
+A viewer should conclude that a supervised, error-driven region can be built glass-box
+on the enforced invariants, that its safety property (no illegal correction) is a
+language guarantee rather than hand-rolled code, and that a timing-critical region
+honestly reveals what the platform still lacks - a faithful representation of, and a
+way to enact, time. The point is not only that the region works; it is that where it
+cannot be faithful, it says so, in the Ledger and in the data.
+
+
+PART FOUR - WHAT IT MUST NOT CLAIM
+
+It must not claim the mini regression as a full benchmark score; the honest figures are
+forty of forty and twelve of twelve. It must not claim precise timing is modelled - it
+is represented as a distorted wall-clock field and a runtime ordinal tick, and the gap
+is open. It demonstrates one region, not the full connectome.

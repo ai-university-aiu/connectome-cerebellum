@@ -1,0 +1,95 @@
+CONNECTOME-CEREBELLUM PSEUDOCODE  (v1)
+
+The logic of the region's main flows in English-Readable-Code (ERC), mapping
+mechanically to the Prolog in packs/. Uppercase keywords name the control flow;
+PRIMITIVE operations (assignment, arithmetic, comparison, list operations, and
+IF/ELSE, FOR EACH, and so on) are used directly; LIBRARY operations (from PrologAI or
+SWI-Prolog) are referenced by their documented interface, not expanded.
+Author: the PrologAI Community.
+
+
+PROCEDURE cellular_stratum_granule_expand(Input, Code):
+    GUARD Input is an integer.
+    STEP for each fixed stride in [0, 7, 13], calculate Input plus the stride.
+    STEP sort the results into a sorted set of active parallel-fiber indices.
+    RETURN that set as Code.
+
+PROCEDURE region_stratum_predict(Input, Weights, Prediction):
+    STEP apply cellular_stratum_granule_expand(Input) to get the active fiber Code.
+    CREATE a number variable called Prediction with initial value zero.
+    FOR EACH Index in Code:
+        STEP read the weight recorded for Index in Weights, defaulting to zero.
+        SET Prediction to the sum of Prediction and that weight.
+    RETURN Prediction.
+
+PROCEDURE region_stratum_compare(Prediction, Target, Error):
+    STEP calculate the difference of Target and Prediction.
+    RETURN it as Error.
+
+PROCEDURE region_stratum_adjust(Error, Input, Correction):
+    IF the absolute value of Error is at most the tolerance THEN
+        RETURN no_adjustment.
+    ELSE
+        STEP apply cellular_stratum_granule_expand(Input) and count the active fibers as N.
+        STEP calculate the product of the learning rate and Error, divided by N, as Raw.
+        IF Raw is greater than the maximum adjustment THEN RETURN the maximum adjustment.
+        ELSE IF Raw is less than the negative maximum THEN RETURN the negative maximum.
+        ELSE RETURN Raw.
+
+PROCEDURE region_stratum_allowable_adjustment(Correction):
+    GUARD Correction is a number within the plus or minus maximum-adjustment bound.
+    (This is the membership-TEST goal: a bounded range, never a materialised list.)
+
+PROCEDURE region_stratum_commit_correction(Proposed, Committed):
+    STEP return Proposed as Committed.
+    NOTE the DECLARED membership contract wraps this predicate: LIBRARY
+        membership_contract_enforce_goal(region_stratum_commit_correction/2, 2,
+        region_stratum_allowable_adjustment, no_adjustment, once) enforces that the
+        committed output is a member of the allowable-adjustment range (checked once,
+        deterministically) or the explicit no_adjustment, else it throws a glass-box
+        violation. The range is never materialised.
+
+PROCEDURE region_stratum_apply(Input, Weights, Correction, Weights1):
+    IF Correction is no_adjustment THEN RETURN Weights unchanged.
+    ELSE
+        STEP apply cellular_stratum_granule_expand(Input) to get the active Code.
+        FOR EACH Index in Code:
+            STEP read the fiber's current weight (zero if none), removing its entry.
+            STEP apply LIBRARY synaptic_stratum_apply_correction to shift the weight by Correction.
+            STEP store the corrected weight back.
+        RETURN the updated Weights1.
+
+PROCEDURE region_stratum_timing(Iteration, Tick):
+    RETURN tick(Iteration).
+    NOTE this is the WHEN as a discrete ordinal tick (data). PrologAI has no scheduled
+        or temporal construct to enact timing (see the Refinement and the Ledger).
+
+PROCEDURE region_stratum_correct_tick(Nexus):
+    GUARD block with no busy-poll until the settle cue (phase 1) exists on the Lattice,
+        then take it (LIBRARY neural_lattice_await_cue).
+    STEP read Input, Target, Weights, the pass counter Iter, and the token from the cue.
+    STEP apply region_stratum_predict and region_stratum_compare to get Prediction and Error.
+    STEP record and print the correction hop for the glass-box trace.
+    IF the absolute value of Error is at most the tolerance THEN
+        STEP post the phase-2 result converged(Prediction, Error, Iter).
+    ELSE IF Iter is at least the settling bound THEN
+        STEP post the phase-2 result bounded_stop(Prediction, Error, Iter).
+    ELSE
+        STEP apply region_stratum_adjust to get the Delta.
+        STEP apply region_stratum_commit_correction to get the guarded Committed.
+        STEP apply region_stratum_apply to correct the Weights.
+        SET Iter to the sum of Iter and one.
+        STEP apply region_stratum_timing to get the Tick.
+        STEP RE-POST the settle cue (phase 1) with the corrected state (reentry through the Lattice).
+
+PROCEDURE region_stratum_run_correction(Nexus, Seed, Result):
+    STEP post the initial settle cue (phase 1) with Seed.
+    GUARD block, bounded to thirty seconds, for the phase-2 result; on timeout FAIL (a hang).
+    STEP take the phase-2 cue and read its Result.
+
+TEST AC-1: GIVEN the commit predicate, WHEN it is asked to commit 5.0 (outside the plus
+    or minus 2.0 range) THEN the once-mode contract refuses it; WHEN asked to commit 1.5
+    or no_adjustment THEN it passes.
+TEST AC-2: GIVEN input 10 and taught target 6.0, WHEN the loop runs THEN the error
+    sequence is [6.0, 3.0, 1.5, 0.75, 0.375, 0.1875, 0.09375] - strictly decreasing -
+    and it converges within eight steps; GIVEN a far target 100.0 it bounded-stops.

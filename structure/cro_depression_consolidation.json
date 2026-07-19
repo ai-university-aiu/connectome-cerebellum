@@ -1,0 +1,8 @@
+{
+  "causes": ["occurrent:4c5733ca8a8c12f82a53b93a1126b005d78e55c68c8b086c76a6f4f69652d79d" ],
+  "effects": ["occurrent:086b80245a4f099709adc8d4f174ffafa85982facb573ddaea7aaa6e586fe2b7" ],
+  "id":"causal_relation_object:e98a1a297ae5df8033089a7f3f25226d6c10b425ac18dbd2abf6c4a77e34279a",
+  "modality":"sufficient",
+  "temporal": {"maximum_delay":3600, "minimum_delay":1, "unit":"seconds"},
+  "type":"causal_relation_object"
+}

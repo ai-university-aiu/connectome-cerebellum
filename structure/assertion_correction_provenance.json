@@ -1,0 +1,10 @@
+{
+  "about":"causal_relation_object:e978b1e97a6471366308f9386975abf5e4a435c4305c3dd54b01567a67e9c7ea",
+  "confidence":0.9,
+  "evidence_type":"observation",
+  "id":"assertion:c96bf35407e0fb367344bf028288554982e96c5a411cee45ffedfc060df187ca",
+  "signature":"baefac1437c42201fb0ffdeea20250721cc9ba8974be1623072263d6a4cae0bcc7c93e01909167428df8f259022cb7343e2a6705bcecbd8338a0252260fd1506",
+  "source":"ed25519:48895ec81c687a6a9f0d755f3e172b1c8a22d777f88c2b8ce34afb077a0950f7",
+  "timestamp":"2026-07-17T01:00:00Z",
+  "type":"assertion"
+}

@@ -1,0 +1,63 @@
+CONNECTOME-CEREBELLUM REFINEMENT  (v1)
+
+How the design was verified and improved: the checkers, the tests, the adversarial
+battery, the gates, and the bug found and fixed during the build.
+Author: the PrologAI Community.
+
+
+PART ONE - THE GATES AS ADVERSARIAL CHECKS
+
+The flagship gate is NO ILLEGAL CORRECTION (bin/check_membership.sh, over
+bin/check_membership.pl): an adversarial battery that TRIES to commit a correction
+outside the allowable adjustment range - values above and below the plus or minus 2.0
+bound, the explicit no-adjustment, and the real adjust-then-commit pipeline over a
+wide sweep of taught errors - and confirms it cannot. It inspects twenty-five attempts
+with six out-of-range refusals and zero escapes. Because the commit predicate declares
+the membership contract, every refusal is the contract's, not a hand-rolled guard's.
+
+The structure validator (bin/validate_structure.sh) validates all thirty records
+against PrologAI's Causalontology 2.0.0 conformance engine, confirms the cross-stratal
+consolidation relation classifies as a clean skip, and verifies the Ed25519 signed
+provenance. The layer checker (bin/check_layers.sh) confirms zero upward edges; the
+binding checker (bin/check_layer_binding.sh) confirms order-preserving layers against
+the stratum ordinals; the closure checker (bin/check_no_coupling.sh) confirms the
+correction loop reenters through the Lattice with zero actor-to-actor references and no
+in-process recursion, and is proven non-vacuous (a tampered self-recursive tick makes
+it exit non-zero).
+
+
+PART TWO - THE IN-PACK TEST SUITES
+
+Each pack ships a Prolog Unit (PLUnit) suite. The region suite proves the four
+sub-modules in isolation (predict sums active weights, compare is target minus
+prediction, adjust clamps and abstains within tolerance), the safety property (an
+in-range correction and no-adjustment pass; an out-of-range commit is refused; the
+committed correction is deterministic under once mode), the timing tick, and that the
+pure correction step reduces the error monotonically to convergence within the bound.
+
+
+PART THREE - THE BUG FOUND AND FIXED - THE TIMING UNIT
+
+During the build the region minted its correction causal relation object with a
+temporal field whose unit was "ticks", to represent the cerebellum's ordinal timing.
+The Causalontology 2.0.0 conformance engine REJECTED it: the temporal unit
+enumeration is wall-clock only (seconds and other clock units) with no ordinal or tick
+unit, so co_validate_schema reported "temporal.unit: ticks not in enumeration". This
+is not a build defect - it is the region's headline finding surfacing (CEREBELLUM-1, a
+sharper second sighting of the memory region's HIPPO-2). The honest workaround: keep
+the ordinal tick in the runtime (region_stratum_timing returns tick(N)) and record the
+correction relation's temporal field in the nearest valid unit ("seconds"), accepting
+the distortion, and record the exact wall in the Ledger. The record then validates and
+the finding is preserved, not hidden.
+
+
+PART FOUR - THE MONOTONICITY AND CONVERGENCE STORY
+
+The supervised correction is a bounded delta rule: each step shifts the active fibers'
+weights so the prediction moves toward the target by a fraction of the error. For a
+reachable target the error decreases geometrically and converges within tolerance; for
+a far target the per-step clamp holds the correction to the allowable bound, so the
+error still decreases monotonically but the loop bounded-stops at its correction bound
+- a legal "not fully corrected", distinguished from a hang by a bounded await that
+fails rather than blocks. The runner prints the error sequence and confirms it is
+non-increasing.
