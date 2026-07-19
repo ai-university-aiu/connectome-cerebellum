@@ -111,17 +111,51 @@ they are the program working as designed:
   relation is a chain of adjacent-stratum steps), or a first-class "managed seam"
   construct. Recorded as an honest skip, not closed. **Parents: P1, P2, HIPPO-3.**
 
+## CEREBELLUM-3 — once mode was declared for the committed correction, but it did NOT bite (the correction is deterministic) · S=L · **CLOSED** (a Wave 8.5 honesty classification; parent N10 / the hippocampus recall)
+
+- **The Wave 8.5 honesty hedge.** The Wave 8 Part Two order had the region declare the
+  membership contract in ONCE mode "because the region commits one correction per step".
+  A pre-flight review supplied the missing honesty clause: once mode only BITES — only
+  changes behaviour — when a predicate generates SEVERAL candidate outputs on backtracking
+  and commits one (the arbiter's nondeterministic-select-then-commit shape). This entry
+  records, truthfully, whether it bit here.
+- **Classification: DETERMINISTIC.** The committed correction is computed in a SINGLE
+  solution, with no genuine candidate branching. `region_stratum_adjust/3` yields exactly
+  one correction (`packs/region_stratum/prolog/region_stratum.pl`: the within-tolerance
+  clause commits with a cut; the else clause computes one clamped delta), and
+  `region_stratum_commit_correction(Proposed, Proposed)` is a single fact (line 171).
+  `test(commit_is_deterministic)` confirms `findall` returns exactly `[1.0]`. So once mode
+  did NOT bite — it is correct for intent and harmless, but inert, exactly the Wave 6
+  hippocampus recall and gap N10.
+- **No contrivance was present or removed.** There is no spurious candidate generator and
+  no extra choice points introduced to make once mode appear to fire; the correction
+  pipeline is honestly deterministic. Nothing was rewritten — no dynamics, decomposition,
+  strata, or structure records changed, and the committed correction's value is unchanged.
+- **The membership guarantee still holds on the single committed output.** Whether or not
+  once mode bit, the committed correction is still a member of the allowable-adjustment set
+  or the explicit no_adjustment; the no-illegal-correction battery remains green (25
+  attempts, 0 escapes).
+- **Documentation.** The six-file SPARC set already describes the committed correction as
+  deterministic (Refinement: "the committed correction is deterministic under once mode";
+  Specification: "the committed single answer, checked deterministically"), so the honest
+  classification corrects no claim and no SPARC file needed a version bump — this Ledger
+  entry is the record. **Parent: N10 (the per-solution versus deterministic-single-solution
+  distinction) and the Wave 6 hippocampus recall, where once mode likewise did not bite.**
+
 ---
 
 ## Summary
 
-Two findings, both OPEN. **CEREBELLUM-1** is the one the program predicted and chose this
-region to surface: PrologAI's Causalontology temporal model has no ordinal/tick unit and
-no way to ENACT timing, so a timing-critical region can only DESCRIBE time (as a distorted
-wall-clock field and a runtime ordinal tick), not represent or run it faithfully — a
-sharper second sighting of HIPPO-2. **CEREBELLUM-2** is the familiar cross-stratal seam
-recurring. The safety property (no illegal correction) and the reentrant correction loop
-were both carried by the enforced invariants — N8/N11/N14 made the guarantee a one-line
-declaration, and the closure hybrid carried the loop — so those are not findings, they are
-the program working as designed. The timing gaps stay open and honestly recorded; they are
-the product of the program.
+Two open findings, plus one honesty classification. **CEREBELLUM-1** is the one the program
+predicted and chose this region to surface: PrologAI's Causalontology temporal model has no
+ordinal/tick unit and no way to ENACT timing, so a timing-critical region can only DESCRIBE
+time (as a distorted wall-clock field and a runtime ordinal tick), not represent or run it
+faithfully — a sharper second sighting of HIPPO-2. **CEREBELLUM-2** is the familiar
+cross-stratal seam recurring. **CEREBELLUM-3** (Wave 8.5, CLOSED) records the honest truth
+that once mode, though correctly declared for the committed correction, did NOT bite because
+the correction is deterministic — the same pattern as the hippocampus recall and gap N10; no
+contrivance was present, and the membership guarantee holds regardless. The safety property
+(no illegal correction) and the reentrant correction loop were both carried by the enforced
+invariants — N8/N11/N14 made the guarantee a one-line declaration, and the closure hybrid
+carried the loop — so those are not findings, they are the program working as designed. The
+timing gaps stay open and honestly recorded; they are the product of the program.
