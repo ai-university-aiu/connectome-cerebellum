@@ -76,5 +76,4 @@ PrologAI is reused at a pinned commit through the PROLOGAI_HOME environment vari
 exactly as the arbiter and memory region did. The gate scripts resolve PROLOGAI_HOME,
 guard that PrologAI (and specifically the membership_contract construct) is reachable,
 and stop with a clear message otherwise. The region minted, validated, and gated
-against PrologAI main at commit 35678d53d818d97f93cb89cd8a581ead8d587f9a (the Wave 8
-Part One once-mode tip). PrologAI is never modified.
+against PrologAI main at commit a1b23432c6a357b8768422daa41a3abcbcf52de2 (Wave 10 Stage 1, the Causalontology 3.0.0 adoption). PrologAI is never modified.

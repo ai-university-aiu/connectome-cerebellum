@@ -16,7 +16,7 @@ with six out-of-range refusals and zero escapes. Because the commit predicate de
 the membership contract, every refusal is the contract's, not a hand-rolled guard's.
 
 The structure validator (bin/validate_structure.sh) validates all thirty records
-against PrologAI's Causalontology 2.0.0 conformance engine, confirms the cross-stratal
+against PrologAI's Causalontology 3.0.0 conformance engine, confirms the cross-stratal
 consolidation relation classifies as a clean skip, and verifies the Ed25519 signed
 provenance. The layer checker (bin/check_layers.sh) confirms zero upward edges; the
 binding checker (bin/check_layer_binding.sh) confirms order-preserving layers against

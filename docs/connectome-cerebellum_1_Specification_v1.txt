@@ -53,7 +53,7 @@ bounded-stopping at a correction bound, never hanging.
 
 PART THREE - NON-FUNCTIONAL REQUIREMENTS
 
-NFR-1 GROUNDING. Every structure record is grounded in Causalontology 2.0.0 and
+NFR-1 GROUNDING. Every structure record is grounded in Causalontology 3.0.0 and
 validates against the standard's conformance engine; the learning dynamics are kept
 native (a supervised rate law), never forced into a causal relation object.
 
@@ -104,7 +104,7 @@ busy-poll.
 AC-4 LAYER and BINDING. The layer checker reports zero upward edges; the binding
 checker confirms order-preserving layers against the stratum ordinals.
 
-AC-5 STRUCTURE. The region's Causalontology 2.0.0 records validate, the cross-stratal
+AC-5 STRUCTURE. The region's Causalontology 3.0.0 records validate, the cross-stratal
 consolidation relation classifies as a clean skip, and the signed provenance verifies.
 
 AC-6 MINI REGRESSION. Via PrologAI's harness, ARC-AGI-1 forty of forty and ARC-AGI-2

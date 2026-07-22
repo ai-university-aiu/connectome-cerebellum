@@ -10,7 +10,7 @@
     law, never a causal_relation_object, per the grounding rule) — a single
     sub-module, macromolecular_stratum_ltd_consolidate/2.
 
-    Its STRUCTURE is grounded in Causalontology 2.0.0: the macromolecular stratum
+    Its STRUCTURE is grounded in Causalontology 3.0.0: the macromolecular stratum
     record, the protein-kinase-C cascade continuant that bears the depression, the
     labile- and durable-depression state-change occurrents, the consolidation
     disposition, and the consolidation causal_relation_object (labile -> durable,

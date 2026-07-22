@@ -14,8 +14,7 @@
 > Parents are cited for second sightings.
 >
 > The region was built at a PINNED PrologAI commit,
-> **35678d53d818d97f93cb89cd8a581ead8d587f9a** (main, the Wave 8 Part One once-mode
-> tip), reused read-only through `PROLOGAI_HOME`; PrologAI was not modified. A gap is
+> **a1b23432c6a357b8768422daa41a3abcbcf52de2** (main, Wave 10 Stage 1, the Causalontology 3.0.0 adoption), reused read-only through `PROLOGAI_HOME`; PrologAI was not modified. A gap is
 > a Ledger entry, never a commit against PrologAI.
 
 Legend: **S** = severity for the Connectome plan (H/M/L).
@@ -61,7 +60,7 @@ they are the program working as designed:
 - **The construct that forced it.** TIMING — the cerebellum's defining function. The
   error and the correction are tied to WHEN, not only WHAT.
 - **What PrologAI could not express.** Two distinct walls, both about time:
-  1. **No ordinal/tick temporal unit.** The Causalontology 2.0.0 temporal model's `unit`
+  1. **No ordinal/tick temporal unit.** The Causalontology 3.0.0 temporal model's `unit`
      field is a **wall-clock enumeration** (`seconds`, and other clock units) with **no
      ordinal or tick unit**. Cerebellar timing is naturally an ordinal tick (correction
      step N, an inter-stimulus interval measured in ticks), not a wall-clock duration.
