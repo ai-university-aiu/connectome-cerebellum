@@ -36,7 +36,7 @@ battery) and read the adversarial line in the runner.
   hand-rolled guard.
 
 TRACK THREE - THE GATES. Run each bin/*.sh checker and PrologAI's mini regression.
-  What it shows: the structure records validate against Causalontology 2.0.0, the
+  What it shows: the structure records validate against Causalontology 3.0.0, the
   layers and their stratum binding pass, the correction loop reenters only through the
   Lattice, and PrologAI's benchmark spot-check is unmoved at forty of forty and twelve
   of twelve.

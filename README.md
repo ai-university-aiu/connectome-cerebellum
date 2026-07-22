@@ -60,7 +60,7 @@ An out-of-range correction is **refused** by the contract. Nothing is hand-rolle
 | pack | layer | stratum (ordinal) | role |
 |---|---|---|---|
 | `neural_lattice` | 0 | — (substrate, unbound) | stigmergy + await/notify closure substrate (reused verbatim) |
-| `causal_grounding` | 0 | — (substrate, unbound) | the shared Causalontology 2.0.0 minting vocabulary (reused verbatim) |
+| `causal_grounding` | 0 | — (substrate, unbound) | the shared Causalontology 3.0.0 minting vocabulary (reused verbatim) |
 | `macromolecular_stratum` | 1 | macromolecular (4) | the long-term-depression molecular cascade (labile → durable) |
 | `cellular_stratum` | 2 | **cellular (6)** | the granule/Purkinje/deep-nuclei neurons and granule expansion |
 | `synaptic_stratum` | 3 | synaptic (7) | the parallel-fiber/climbing-fiber supervised plasticity write |
@@ -84,15 +84,14 @@ the loop **converges** (within tolerance), **bounded-stops** (reaches its correc
 ## Cross-repo provenance
 
 The region reuses PrologAI **read-only, by checkout** — no vendoring, no fork. It is
-pinned to PrologAI commit **`35678d53d818d97f93cb89cd8a581ead8d587f9a`** (main, the Wave 8
-Part One once-mode tip). Every gate resolves PrologAI through the **`PROLOGAI_HOME`**
+pinned to PrologAI commit **`a1b23432c6a357b8768422daa41a3abcbcf52de2`** (main, Wave 10 Stage 1, the Causalontology 3.0.0 adoption). Every gate resolves PrologAI through the **`PROLOGAI_HOME`**
 environment variable (default `/home/ccaitwo/PrologAI`) and stops with a clear message if
 PrologAI — or specifically the `membership_contract` construct — is not reachable.
 
 ## Running it
 
 ```bash
-# Point at a PrologAI checkout at (or after) commit 35678d5 (with the once mode).
+# Point at a PrologAI checkout at (or after) commit a1b2343 (with the once mode).
 export PROLOGAI_HOME=/path/to/PrologAI
 
 # Present inputs with taught targets, run the correction loop, and prove no illegal correction.
@@ -108,7 +107,7 @@ and the adversarial out-of-range correction being **refused** by the once-mode c
 ```bash
 bin/check_membership.sh        # 1. NO ILLEGAL CORRECTION — the flagship gate (25 attempts, 0 escapes, 6 out-of-range refusals)
 bin/run_tests.sh               # every pack's in-pack PLUnit suite
-bin/validate_structure.sh      # 30 newly-minted Causalontology 2.0.0 records valid; the cross-stratal skip and the signature verify
+bin/validate_structure.sh      # 30 newly-minted Causalontology 3.0.0 records valid; the cross-stratal skip and the signature verify
 bin/check_layers.sh            # L4 — zero upward edges among the declared packs
 bin/check_layer_binding.sh     # N6 — every pack's layer is order-preserving with its stratum's ordinal (4/6/7/9 → layers 1/2/3/4)
 bin/check_no_coupling.sh       # closure — the correction loop reenters through the Lattice; 0 actor-to-actor refs; no busy-poll
@@ -126,7 +125,7 @@ Plus the mini regression via PrologAI's own harness
   PrologAI's Lattice, actors, Causalontology engine, and the membership contract (plain-
   list, accessor, and once mode).
 - **New**: the predict / compare / adjust / timing constructs; the supervised (error-driven)
-  learning dynamics, native; and the region's own **30** newly-minted Causalontology 2.0.0
+  learning dynamics, native; and the region's own **30** newly-minted Causalontology 3.0.0
   structure records.
 
 ## What this repository does not do

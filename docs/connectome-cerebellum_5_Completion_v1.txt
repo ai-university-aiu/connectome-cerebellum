@@ -36,7 +36,7 @@ The full four-hundred-task regression is deferred to the conclusion of the progr
 PART THREE - THE PINNED PROLOGAI COMMIT
 
 The region was built, minted, validated, and gated against PrologAI main at commit
-35678d53d818d97f93cb89cd8a581ead8d587f9a - the Wave 8 Part One once-mode tip -
+a1b23432c6a357b8768422daa41a3abcbcf52de2 - Wave 10 Stage 1, the Causalontology 3.0.0 adoption -
 resolved read-only through PROLOGAI_HOME. PrologAI, the memory region, the arbiter, the
 vertical slice, the three frozen arms, the frozen spike, Mentova, and causalontology
 were all unmodified.

@@ -12,7 +12,7 @@
     deterministic recoding, never a causal_relation_object) — a single sub-module,
     cellular_stratum_granule_expand/2.
 
-    Its STRUCTURE is grounded in Causalontology 2.0.0: the cellular stratum record,
+    Its STRUCTURE is grounded in Causalontology 3.0.0: the cellular stratum record,
     the granule cell, Purkinje cell, and deep-cerebellar-nucleus continuants that
     carry the input, the prediction/error, and the output, the expansion occurrent,
     and the expansion disposition of the granule cell.

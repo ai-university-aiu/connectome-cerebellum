@@ -10,7 +10,7 @@
     causal_relation_object, per the grounding rule) — a single sub-module,
     synaptic_stratum_apply_correction/3.
 
-    Its STRUCTURE is grounded in Causalontology 2.0.0: the synaptic stratum record,
+    Its STRUCTURE is grounded in Causalontology 3.0.0: the synaptic stratum record,
     the parallel-fiber synapse continuant that bears the plasticity, the climbing-
     fiber synapse continuant that delivers the teaching signal, the plasticity
     (weight-change) occurrent, and the plasticity disposition.

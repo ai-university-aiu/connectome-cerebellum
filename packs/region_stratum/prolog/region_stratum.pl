@@ -34,7 +34,7 @@
     error decreases MONOTONICALLY; the loop converges (within tolerance), bounded-stops
     (reaches its correction bound, a legal "not fully corrected"), or — never — hangs.
 
-    Its STRUCTURE is grounded in Causalontology 2.0.0. It imports the cellular neurons
+    Its STRUCTURE is grounded in Causalontology 3.0.0. It imports the cellular neurons
     (Layer 2, for the granule expansion), the synaptic write (Layer 3, for applying the
     correction), and the macromolecular cascade (Layer 1, for the cross-stratal
     consolidation grounding) — all DOWNWARD edges — plus the minting vocabulary, the
